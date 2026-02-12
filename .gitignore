@@ -1,0 +1,28 @@
+# Python/IDE
+__pycache__/
+*.pyc
+.venv/
+.idea/
+
+# Large datasets / outputs
+out/
+eval_*/
+triedene/
+triedene_test/
+fotky/
+
+# Debug artifacts
+debug_*/
+anchor_debug/
+gif_frames_*/
+info_preview_*.gif
+orb_lab/
+orb_align_lab/
+orb_audit_info_cov/
+rois_aligned_info/
+rois_aligned_info_affine/
+
+# Temp / misc
+tmp_*.png
+*.zip
+.DS_Store

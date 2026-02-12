@@ -1,0 +1,23 @@
+filename,buffer_temp_c,dhw_temp_c,outdoor_current_c,outdoor_avg24h_c,indoor_current_c,indoor_avg24h_c,primary_in_c,primary_out_c,secondary_in_c,secondary_out_c,compressor_starts,compressor_hours,primary_pump_on,compressor_on,secondary_pump_on,power_3phase_ok,heating_mode,note
+20250602_202447.jpg,44.7,46.8,22.3,19.4,--,--,9.3,9.4,--,--,6216,4078,True,False,False,True,hc_off,
+20250608_184242.jpg,44.8,42.4,16.9,17.8,--,--,7.3,4.7,46.9,50.6,6221,4081,True,True,True,True,hc_off,
+20250819_200358.jpg,38.1,47.9,21.5,19.8,--,--,--,--,--,--,6288,4121,False,False,False,True,hc_off,
+20250816_112517.jpg,34.9,46.1,22.2,23.5,20.3,19.0,20.2,20.3,--,--,6282,4119,True,False,False,True,hc_cool_temp,
+20250630_165258.jpg,36.7,44.8,26.0,24.2,19.4,19.0,19.3,19.4,--,--,6245,4094,True,False,False,True,hc_cool_temp,
+20250628_111950.jpg,41.8,41.2,20.9,23.0,--,--,10.1,6.7,41.3,45.4,6243,4092,True,True,True,True,hc_cool_temp,
+20250626_151927.jpg,39.4,41.6,26.3,24.0,--,--,10.8,7.6,41.3,45.4,6241,4091,True,True,True,True,hc_off,
+20250123_220943.jpg,40.2,45.5,1.6,0.4,24.9,36.8,--,--,--,--,5897,3722,False,False,,True,hc_heat_auto_temp,"Fotografia ""zošikma"" a dokonca secondary_pump_on indikátor chýba (je mimo fotografie)"
+20250301_201257.jpg,29.4,34.6,5.4,4.2,23.4,35.0,3.4,3.6,26.8,29.5,6051,3956,True,True,True,True,
+20260124_000224.jpg,35.5,49.9,1.5,0.5,28.1,28.0,--,--,--,--,7098,4621,False,False,False,True,hc_heat_manual_temp,
+20250322_212811.jpg,37.9,36.7,9.6,9.3,--,--,1.6,-0.9,37.6,40.8,6072,3979,True,True,True,True,hc_heat_auto_temp,
+20260125_090454.jpg,39.8,42.7,2.4,1.9,--,--,-1.1,-3.6,39.3,42.3,7116,4631,True,True,True,True,hc_heat_manual_temp,
+20260124_123448.jpg,35.1,49.5,1.8,1.4,28.1,28.0,-0.3,-3.1,--,--,7105,4624,True,False,False,True,hc_heat_manual_temp,
+20250321_222509.jpg,31.6,36.8,6.9,7.4,--,--,5.8,6.1,--,--,6070,3978,True,False,False,True,hc_heat_auto_temp
+20260111_090749.jpg,46.5,50.8,-3.1,-3.1,30.0,30.0,--,--,--,--,6951,4528,False,False,False,True,hc_heat_manual_temp,
+20260110_120116.jpg,35.1,50.4,-2.1,-3.2,30.1,30.0,1.6,-1.4,33.8,37.0,6939,4520,True,True,True,True,hc_heat_manual_temp,
+20251015_194230.jpg,42.3,38.9,12.4,11.5,--,--,8.4,5.3,42.3,46.1,6394,4176,True,True,True,True,hc_heat_manual_temp,
+20251030_070341.jpg,35.9,45.9,9.1,11.2,--,--,10.9,7.5,31.8,35.9,6442,4207,True,True,True,True,hc_heat_manual_temp,
+20251030_070839.jpg,36.3,45.1,9.1,11.2,--,--,9.2,5.8,36.4,40.4,6442,4207,True,True,True,True,hc_heat_manual_temp,
+20260120_070259.jpg,30.4,48.4,-5.9,-3.6,29.3,29.0,1.6,-1.6,29.1,32.3,7053,4591,True,True,True,True,hc_heat_manual_temp,
+20260120_070122.jpg,30.1,48.4,-5.9,-3.6,29.2,29.0,2.1,-1.0,28.5,31.8,7053,4591,True,True,True,True,hc_heat_manual_temp,
+20251030_075244.jpg,47.8,46.8,9.4,11.2,--,--,6.6,3.7,47.8,51.4,6442,4207,True,True,True,True,hc_heat_manual_temp,

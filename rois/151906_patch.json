@@ -1,0 +1,59 @@
+{
+  "image": "test1/20250409_151906.jpg",
+  "screen": "system_info",
+  "note": "add indoor_avg24h_c + verify fields",
+  "normalized_size": {
+    "w": 1280,
+    "h": 758
+  },
+  "fields": [
+    {
+      "name": "indoor_avg24h_c",
+      "type": "float",
+      "roi_rel": {
+        "x": 0.55,
+        "y": 0.341688654353562,
+        "w": 0.075,
+        "h": 0.052770448548812667
+      },
+      "roi_px": {
+        "x": 704,
+        "y": 259,
+        "w": 96,
+        "h": 40
+      }
+    },
+    {
+      "name": "compressor_starts_verification",
+      "type": "int",
+      "roi_rel": {
+        "x": 0.56171875,
+        "y": 0.7480211081794196,
+        "w": 0.1140625,
+        "h": 0.06200527704485488
+      },
+      "roi_px": {
+        "x": 719,
+        "y": 567,
+        "w": 146,
+        "h": 47
+      }
+    },
+    {
+      "name": "secondary_pump_on_verification",
+      "type": "bool_dot",
+      "roi_rel": {
+        "x": 0.94140625,
+        "y": 0.6926121372031663,
+        "w": 0.02890625,
+        "h": 0.05408970976253298
+      },
+      "roi_px": {
+        "x": 1205,
+        "y": 525,
+        "w": 37,
+        "h": 41
+      }
+    }
+  ]
+}
