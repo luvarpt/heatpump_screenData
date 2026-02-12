@@ -10,6 +10,7 @@ from typing import Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 
+from ecc_utils import build_ecc_mask, ecc_align, warp_affine_ecc
 
 # -----------------------------
 # Data model / JSON loading
@@ -162,65 +163,6 @@ def affine_rect_to_bbox(roi: Tuple[int, int, int, int], M: np.ndarray) -> Tuple[
 
 
 # -----------------------------
-# ECC alignment
-# -----------------------------
-
-def build_ecc_mask(norm_wh: Tuple[int, int], icon_fields: Dict[str, Field], icon_names: List[str]) -> np.ndarray:
-    """
-    White where ECC should care. Here: union of icon ROIs.
-    """
-    w, h = norm_wh
-    mask = np.zeros((h, w), dtype=np.uint8)
-    for n in icon_names:
-        f = icon_fields.get(n)
-        if not f:
-            continue
-        x, y, rw, rh = f.roi
-        cv2.rectangle(mask, (x, y), (x+rw, y+rh), 255, -1)
-    # slight dilation so ECC isn't too brittle
-    mask = cv2.dilate(mask, np.ones((9, 9), np.uint8), iterations=1)
-    return mask
-
-
-def ecc_align(template_bgr: np.ndarray, image_bgr: np.ndarray, mask: Optional[np.ndarray], motion=cv2.MOTION_AFFINE,
-              max_iter: int = 120, eps: float = 1e-6) -> Tuple[Optional[np.ndarray], float]:
-    """
-    Returns (warp_matrix 2x3, cc). If fails: (None, 0.0)
-    """
-    tpl = cv2.cvtColor(template_bgr, cv2.COLOR_BGR2GRAY)
-    img = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY)
-
-    # init warp as identity
-    warp = np.eye(2, 3, dtype=np.float32)
-
-    criteria = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, max_iter, eps)
-
-    try:
-        cc, warp = cv2.findTransformECC(
-            tpl, img, warp, motionType=motion, criteria=criteria,
-            inputMask=mask, gaussFiltSize=5
-        )
-        return warp, float(cc)
-    except cv2.error:
-        return None, 0.0
-
-
-def warp_affine(img: np.ndarray, warp: np.ndarray, out_wh: Tuple[int, int]) -> np.ndarray:
-    w, h = out_wh
-    # IMPORTANT:
-    # OpenCV's findTransformECC returns a warp that is typically applied with the
-    # WARP_INVERSE_MAP flag (see OpenCV docs/examples). Without this, you'll often
-    # see a systematic drift in overlays/ROIs (especially toward image corners).
-    return cv2.warpAffine(
-        img,
-        warp,
-        (w, h),
-        flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
-        borderMode=cv2.BORDER_REPLICATE,
-    )
-
-
-# -----------------------------
 # OCR (Tesseract CLI)
 # -----------------------------
 
@@ -341,7 +283,7 @@ def main():
     if warp is None or cc < args.min_cc:
         raise RuntimeError(f"ECC failed or cc too low: cc={cc:.4f} (min {args.min_cc})")
 
-    aligned = warp_affine(img, warp, norm_wh)
+    aligned = warp_affine_ecc(img, warp, norm_wh)
     cv2.imwrite(os.path.join(args.outdir, "aligned_norm.png"), aligned)
     print(f"[OK] ECC cc={cc:.4f} aligned -> {os.path.join(args.outdir, 'aligned_norm.png')}")
 
@@ -423,4 +365,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

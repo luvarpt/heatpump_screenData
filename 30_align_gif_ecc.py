@@ -20,6 +20,7 @@ from typing import Dict, List, Optional, Tuple
 import cv2
 import numpy as np
 
+from ecc_utils import warp_affine_ecc
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heif", ".heic"}
 
@@ -240,14 +241,7 @@ def main():
             continue
 
         # CRITICAL: apply ECC warp with WARP_INVERSE_MAP
-        flags = cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
-        aligned = cv2.warpAffine(
-            img_rs,
-            M,
-            (W, H),
-            flags=flags,
-            borderMode=cv2.BORDER_REPLICATE,
-        )
+        aligned = warp_affine_ecc(img_rs, M, (W, H))
 
         cv2.imwrite(str(out_al / f"{idx:04d}_{name}.png"), resize_to_width(aligned, args.frame_width))
         print(f"{name}: OK ECC cc={cc:.4f}")
@@ -260,4 +254,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
